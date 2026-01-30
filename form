@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Match Commissioner Report</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+  padding: 20px;
+}
+.container {
+  max-width: 900px;
+  margin: auto;
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 6px;
+}
+h1 {
+  text-align: center;
+}
+h2 {
+  background: #e9ecef;
+  padding: 10px;
+  font-size: 18px;
+}
+label {
+  font-weight: bold;
+  display: block;
+  margin-top: 12px;
+}
+input, textarea, select {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+}
+textarea {
+  min-height: 80px;
+}
+.row {
+  display: flex;
+  gap: 15px;
+}
+.row div {
+  flex: 1;
+}
+button {
+  background: #006400;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  font-size: 16px;
+  margin-top: 20px;
+  cursor: pointer;
+}
+button:hover {
+  background: #004d00;
+}
+.footer {
+  font-size: 13px;
+  text-align: center;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>MATCH COMMISSIONER REPORT</h1>
+
+<form id="matchForm">
+
+<h2>1. General Match Information</h2>
+
+<label>Competition</label>
+<input name="competition" required>
+
+<div class="row">
+  <div>
+    <label>Match Number</label>
+    <input name="match_number">
+  </div>
+  <div>
+    <label>Date</label>
+    <input type="date" name="match_date">
+  </div>
+  <div>
+    <label>Kick-Off Time</label>
+    <input type="time" name="kickoff_time">
+  </div>
+</div>
+
+<label>Venue / Stadium</label>
+<input name="venue">
+
+<label>Home Team</label>
+<input name="home_team">
+
+<label>Away Team</label>
+<input name="away_team">
+
+<h2>2. Match Officials</h2>
+
+<label>Referee</label>
+<input name="referee">
+
+<label>Assistant Referee 1</label>
+<input name="ar1">
+
+<label>Assistant Referee 2</label>
+<input name="ar2">
+
+<label>Fourth Official</label>
+<input name="fourth_official">
+
+<h2>3. Pre-Match & Security</h2>
+
+<label>Condition of Pitch</label>
+<textarea name="pitch_condition"></textarea>
+
+<label>Security Arrangements & Crowd Behaviour</label>
+<textarea name="security"></textarea>
+
+<h2>4. Match Incidents</h2>
+
+<label>Disciplinary Incidents</label>
+<textarea name="disciplinary"></textarea>
+
+<label>Technical Incidents</label>
+<textarea name="technical"></textarea>
+
+<h2>5. Match Results</h2>
+
+<label>Final Score</label>
+<input name="final_score">
+
+<label>Half-Time Score</label>
+<input name="half_time_score">
+
+<label>Goalscorers & Time of Goals</label>
+<textarea name="goals"></textarea>
+
+<h2>6. Overall Evaluation</h2>
+
+<label>General Assessment of Match Organisation</label>
+<textarea name="evaluation"></textarea>
+
+<h2>7. Declaration</h2>
+
+<label>Match Commissioner Name</label>
+<input name="commissioner_name" required>
+
+<label>Date of Report</label>
+<input type="date" name="report_date">
+
+<button type="submit">Submit Report</button>
+
+<div class="footer">
+Official Match Commissioner Report – Confidential
+</div>
+
+</form>
+</div>
+
+<script>
+document.getElementById("matchForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const data = Object.fromEntries(new FormData(this));
+
+  fetch("https://script.google.com/macros/s/AKfycbzNP6xJhi4NHqWoNWvohtRZHaJDkUtA7COaVZwaCyCJd7OgUMAab7PCdvnFEv2TvUjt4Q/exec", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data)
+  })
+  .then(() => {
+    alert("Match report submitted successfully.");
+    this.reset();
+  })
+  .catch(() => alert("Submission failed."));
+});
+</script>
+
+</body>
+</html>
